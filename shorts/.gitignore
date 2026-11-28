@@ -1,0 +1,8 @@
+# media lives in OpenArt ("레서판다 쇼츠" folder); keep git light
+*.mp4
+*.mov
+*.webp
+*.png
+*.jpg
+*.mp3
+*.wav
