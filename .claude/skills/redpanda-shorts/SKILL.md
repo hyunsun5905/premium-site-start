@@ -20,7 +20,11 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 | 아들 (수달, 중2) | 날씬, 검정 뿔테 안경, 검정 후드티 + 검정 반바지, 흰 헤드셋 | 엄마가 데리러 오면 엄청 좋아함. 해맑음 |
 | 딸 (고양이, 중1) | 날씬한 회색 태비, 초록 눈, 앞머리 있는 흑갈색 단발, 흰 바탕 작은 검정 하트 옷 | 엄마한테만 단호하고 느긋함 |
 
-참고 이미지: `shorts/mom-redpanda-teens/assets/` (EP1 시트), `ep2/assets/` (외출복)
+참고 이미지·영상은 git에 넣지 않는다(`shorts/.gitignore`). 캐릭터 시트와 프레임 이미지는 사용자의 ChatGPT 채팅에, 생성 클립은 OpenArt "레서판다 쇼츠" 폴더에 있다. 새 세션에서 필요하면 사용자에게 이미지를 다시 올려 달라고 요청한다.
+
+완성본 링크
+- EP1: https://cdn.openart.ai/openart-uploads/production/2026-11/create-video/ioEezl6fVbztsP5TPZqF/redpanda_mom_shorts_voice_1795865144744_0e7db5ae.mp4
+- EP2: https://cdn.openart.ai/openart-uploads/production/2026-11/create-video/ioEezl6fVbztsP5TPZqF/ep2_academy_ride_voice_v5_1795878670950_18f3fff5.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
