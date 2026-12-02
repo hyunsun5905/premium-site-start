@@ -8,7 +8,7 @@ C=../clips; AU=../audio; OUT=../final; mkdir -p "$OUT" tmp
 norm() { ffmpeg -v error -y -t "$2" -i "$1" -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo \
   -vf "setpts=$3*PTS,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p" \
   -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k "$4"; }
-norm $C/clip_A.mp4 7.04 1.0 tmp/a.mp4
+norm $C/clip_A_veo.mp4 7.04 1.0 tmp/a.mp4
 norm $C/clip_B.mp4 4.75 1.0 tmp/b.mp4
 ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 \
   -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" \
