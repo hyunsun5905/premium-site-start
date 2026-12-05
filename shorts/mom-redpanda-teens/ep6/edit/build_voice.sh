@@ -32,7 +32,8 @@ args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1; k=0
 for l in "${LINES[@]}"; do
   IFS='|' read -r f s e t <<< "$l"
   k=$((k+1)); printf '%s' "$t" > tmp/cap$k.txt
-  VF+="drawtext=fontfile=$FONT:textfile=tmp/cap$k.txt:fontcolor=white:fontsize=62:borderw=6:bordercolor=black@0.9:shadowcolor=black@0.5:shadowx=0:shadowy=4:x=(w-text_w)/2:y=h*0.55:enable='between(t,$s,$e)',"
+  Y=0.55; [ "$(echo "$s >= 9" | bc)" = 1 ] && Y=0.30   # keep evidence-photo power strip uncovered
+  VF+="drawtext=fontfile=$FONT:textfile=tmp/cap$k.txt:fontcolor=white:fontsize=62:borderw=6:bordercolor=black@0.9:shadowcolor=black@0.5:shadowx=0:shadowy=4:x=(w-text_w)/2:y=h*$Y:enable='between(t,$s,$e)',"
   [ "$f" = "-" ] && continue
   ms=$(echo "$s*1000/1" | bc)
   args+=(-i "$AU/$f.wav")
