@@ -21,12 +21,12 @@ LINES=(
   "d1|0.2|2.5|엄마~ 나 내일 생일인 거 알지?"
   "m1|2.6|3.4|…내일?!"
   "d2|3.5|6.0|갈비 먹고 싶어. 7시로 예약해줘~"
-  "d0|6.3|8.2|얘들아~ 여기야!"
+  "d0|6.2|8.2|얘들아~ 여기야!"
   "fr3|10.2|11.5|생일 축하해~!"
-  "d3|11.6|13.3|엄마 최고! 사랑해~♡"
-  "m2|13.4|15.0|엄마잖아~"
-  "d4|15.3|17.2|나 애들이랑 좀 더 놀다 갈게~!"
-  "-|17.6|20.1|(.......)"
+  "d3f|12.75|14.15|엄마 최고! 사랑해~♡"
+  "m2f|14.2|15.3|엄마잖아~"
+  "d4|15.4|17.3|나 애들이랑 좀 더 놀다 갈게~!"
+  "-|17.7|20.1|(.......)"
 )
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1; k=0
 for l in "${LINES[@]}"; do
@@ -45,7 +45,7 @@ fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"
 printf '%s' "[엄마카드] 승인 · 일시불" > tmp/n1.txt
 printf '%s' "○○갈비" > tmp/n2.txt
 printf '%s' "268,000원" > tmp/n3.txt
-EN="enable='gte(t,17.3)'"
+EN="enable='gte(t,17.4)'"
 VF+="drawbox=x=60:y=170:w=960:h=240:color=0xF5F5F0@0.96:t=fill:$EN,"
 VF+="drawbox=x=90:y=200:w=56:h=56:color=0x2E6BE6@1:t=fill:$EN,"
 VF+="drawtext=fontfile=$FONT:textfile=tmp/n1.txt:fontcolor=0x5A5A66:fontsize=34:x=166:y=210:$EN,"
