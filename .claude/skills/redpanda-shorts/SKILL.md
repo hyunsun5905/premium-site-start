@@ -26,6 +26,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP1: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep1_voice_v2_1796370752598_a25c49c2.mp4
 - EP2: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep2_voice_v6_1796370753222_30a28598.mp4
 - EP3: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep3_pretty_words_v5_1796369499835_a9d7f797.mp4
+- EP4: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep4_molla_1796438088747_ce13fdae.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -41,6 +42,22 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 3. 영상 프롬프트에 그 타임라인을 그대로 넣는다: "0–1.4s: 엄마가 말함(딸은 듣기만), 1.5–2.6s: 딸이 고개 돌려 말함…" — 말하는 캐릭터만 입을 움직이게, 말 없는 구간은 표정·동작만
 4. 클립 길이는 대사 총길이 + 여유 0.5–1초로 정한다. 슬로모션·늘리기·멈춤 화면으로 맞추지 않는다
 5. 목소리 속도 조절은 1.0–1.1배까지만
+
+## ⚠️ 오류 방지 프롬프트 규칙 (EP1~4 교훈) — 영상 프롬프트에 항상 넣는다
+실제로 났던 오류: 고양이 딸에게 안경 생김(EP3), 수달 아들 안경이 사라졌다 생김(EP4 수다 장면), 현관문 색·크기 변형(EP3), 배경 번짐(EP3), 엉뚱한 소품(휴대폰, EP1), 딸이 문 안으로 들어감(EP1).
+
+1. **캐릭터 고정 문장** (매 프롬프트 맨 앞에 등장 캐릭터별로):
+   - 아들: "The otter boy wears black thick-rimmed glasses ON HIS FACE IN EVERY SINGLE FRAME; the glasses never disappear, slip off or change. White headphones stay around his neck."
+   - 딸: "The cat girl has NO glasses, NO earbuds unless stated; dark brown bob with bangs; green eyes."
+   - 엄마: "Pink volume hair roller stays on top of her head in every frame; brown eyes."
+2. **손이 얼굴을 가리는 동작 금지**: 안경·얼굴 앞 손짓은 오류 원인. "Hand gestures stay below chin level, never cover or touch the face/glasses." 빠른 손짓 장면은 "gestures moderately" 로 완화
+3. **배경 고정 문장**: "LOCKED-OFF STATIC CAMERA. Background (walls, furniture, doors, props, lighting) is frozen and identical to the first frame; nothing morphs, smears or changes color."
+4. **움직이는 큰 물체(문 닫힘 등)는 따로 짧은 클립**으로, 직전 프레임을 시작 이미지로 써서 Veo로 생성 ("door keeps exact same color/size")
+5. **클립은 8초 이하가 기본.** 10초 이상 원테이크는 캐릭터·소품이 흔들리기 쉬움 → 꼭 필요할 때만
+6. **금지 소품 명시**: "no phone, no extra props, no text" 등 장면에 없는 물건을 적어 둔다
+7. **동선 명시**: "stays in place / never enters the room / stays outside" 처럼 위치 제약을 쓴다
+8. ChatGPT 이미지: 해당 컷에 없는 캐릭터가 섞이지 않게 **그 캐릭터의 시트를 첨부**하고 "고양이 딸이 아니야"처럼 명시
+9. 생성 후 **프레임 단위 검수 필수**(얼굴 확대 포함). 오류 구간은 먼저 무료 편집(자르기·엔딩 사진)으로 해결 가능한지 본다
 
 ## 진행 순서
 1. **시나리오**: 사용자가 준 설정으로 3컷 비트시트(장면/대사/화자) 작성 → 확인
