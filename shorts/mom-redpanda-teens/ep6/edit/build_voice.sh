@@ -9,7 +9,7 @@ norm() { ffmpeg -v error -y -t "$2" -i "$1" -f lavfi -t 30 -i anullsrc=r=48000:c
   -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p" \
   -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k "$3"; }
 norm $C/clip_A.mp4 5 tmp/a.mp4
-norm $C/clip_B.mp4 4 tmp/b.mp4
+norm $C/clip_B_fixed.mp4 4 tmp/b.mp4
 ffmpeg -v error -y -loop 1 -i $AS/frame_C.png -f lavfi -i anullsrc=r=48000:cl=stereo -t 4.5 \
   -vf "scale=2160:3840:flags=lanczos,zoompan=z='1+0.0009*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=135:s=1080x1920:fps=30,format=yuv420p" \
   -c:v libx264 -crf 18 -c:a aac -b:a 192k -shortest tmp/c.mp4
