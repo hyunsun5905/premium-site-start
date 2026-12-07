@@ -20,10 +20,10 @@ ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 -i tmp/c.mp4 \
 # voice|start|caption-end|caption   (voice "-" = caption only)
 LINES=(
   "m1|0.2|1.9|공부 잘 되니~?"
-  "s1|2.0|4.5|응… 수학 하는 중."
-  "m2|4.7|6.7|그래~ 열심히 해~"
+  "s1|3.3|5.75|응… 수학 하는 중."
+  "m2|5.8|7.6|그래~ 열심히 해~"
   "s2|9.6|12.7|엄마아아!! 와이파이!!"
-  "m3|12.9|15.5|수학은~ 와이파이 없이도 되잖아~"
+  "m3|13.1|15.5|수학은~ 와이파이 없이도 되잖아~"
 )
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1; k=0
 for l in "${LINES[@]}"; do
