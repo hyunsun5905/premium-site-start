@@ -17,8 +17,8 @@ ffmpeg -v error -y -ss $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=4800
 seg() { ffmpeg -v error -y -ss $2 -t $3 -i $C/clip_B2.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$4$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/$1.mp4; }
 seg b1 0 2.4 ""; seg b2 2.4 0.75 "crop=300:533:10:230,"; seg b3 3.15 2.9 ""
 ffmpeg -v error -y -i tmp/b1.mp4 -i tmp/b2.mp4 -i tmp/b3.mp4 -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac tmp/b.mp4
-# W: walk to school alone, shivering among padded students (caption only, no voice)
-ffmpeg -v error -y -i $C/clip_W.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/w.mp4
+# W: walk to school alone among padded students; fast micro-jitter crop sells the shivering (caption only)
+ffmpeg -v error -y -i $C/clip_W.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "crop=iw-24:ih-24:12+5*sin(t*52):12+4*sin(t*44+1),$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/w.mp4
 ffmpeg -v error -y -i tmp/a1.mp4 -i tmp/a2.mp4 -i tmp/w.mp4 -i tmp/b.mp4 \
   -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a][3:v][3:a]concat=n=4:v=1:a=1[v][a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -b:a 192k tmp/joined.mp4
