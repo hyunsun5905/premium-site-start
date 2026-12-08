@@ -17,10 +17,14 @@ ffmpeg -v error -y -ss $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=4800
 seg() { ffmpeg -v error -y -ss $2 -t $3 -i $C/clip_B2.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$4$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/$1.mp4; }
 seg b1 0 2.4 ""; seg b2 2.4 0.75 "crop=300:533:10:230,"; seg b3 3.15 2.9 ""
 ffmpeg -v error -y -i tmp/b1.mp4 -i tmp/b2.mp4 -i tmp/b3.mp4 -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac tmp/b.mp4
-ffmpeg -v error -y -i tmp/a1.mp4 -i tmp/a2.mp4 -i tmp/b.mp4 \
-  -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" \
+# W: walk to school alone, shivering among padded students (caption only, no voice)
+ffmpeg -v error -y -i $C/clip_W.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/w.mp4
+ffmpeg -v error -y -i tmp/a1.mp4 -i tmp/a2.mp4 -i tmp/w.mp4 -i tmp/b.mp4 \
+  -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a][3:v][3:a]concat=n=4:v=1:a=1[v][a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -b:a 192k tmp/joined.mp4
 A_LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/a1.mp4 | awk -v x=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/a2.mp4) '{printf "%.2f",$1+x}')
+W_START=$A_LEN; W_LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/w.mp4)
+A_LEN=$(echo "$A_LEN+$W_LEN" | bc)   # B-relative times below are offset from here
 
 # voice|start|caption-end|caption
 LINES=(
@@ -48,6 +52,7 @@ done
 fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"
 [[ $END_T == B* ]] && END_T=$(echo "$A_LEN+${END_T#B}" | bc)
 cap "$END_T" 99 "(.......)" end
+cap $(echo "$W_START+1.5"|bc) $A_LEN "뭐야… 다 패딩 입었잖아" walk
 
 # weather card (morning) / time card (after school)
 card() { local s=$1 e=$2 t1=$3 t2=$4 k=$5; EC="enable='between(t,$s,$e)'"
@@ -56,6 +61,7 @@ card() { local s=$1 e=$2 t1=$3 t2=$4 k=$5; EC="enable='between(t,$s,$e)'"
   VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}a.txt:fontcolor=0x9C9CA8:fontsize=34:x=95:y=195:$EC,"
   VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}b.txt:fontcolor=0xF5F5F0:fontsize=64:x=95:y=245:$EC,"; }
 card 0 2.5 "오전 7:50 · 오늘 날씨" "-8°C" 1
+card $W_START $(echo "$W_START+1.4"|bc) "오전 8:05" "등굣길" 3
 card $A_LEN $(echo "$A_LEN+1.6" | bc) "오후 4:20" "교문 앞" 2
 
 ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" \
