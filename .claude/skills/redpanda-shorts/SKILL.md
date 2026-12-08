@@ -30,7 +30,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP5: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep5_birthday_v3_1796446382107_833b059a.mp4
 - EP6: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep6_plug_v2_1796516349529_836c6405.mp4
 - EP7: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep7_exam_1796630460232_1f48977d.mp4
-- EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v2_1796710237014_31cf645f.mp4
+- EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v3_1796710823463_05374d0e.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -61,6 +61,8 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 6. **금지 소품 명시**: "no phone, no extra props, no text" 등 장면에 없는 물건을 적어 둔다
 7. **동선 명시**: "stays in place / never enters the room / stays outside" 처럼 위치 제약을 쓴다
 8. ChatGPT 이미지: 해당 컷에 없는 캐릭터가 섞이지 않게 **그 캐릭터의 시트를 첨부**하고 "고양이 딸이 아니야"처럼 명시
+10. **입 모양 검수 → 대사 배치** (EP8 교훈): Kling은 프롬프트 타임라인보다 말하는 구간을 0.5~1초 늦게 만들곤 한다. 생성 후 두 캐릭터 얼굴을 각각 crop해 0.25초 간격으로 나란히 보고(`split → crop → hstack → tile`) **실제로 입이 열린 구간**에 대사를 놓는다. 엄마 대사에 딸 입이 움직이면 안 됨
+11. **무료 편집 우회 기술**: 오류 구간(키 변화·옷 뭉개짐)은 ① 같은 클립에서 말하는 캐릭터 쪽으로 확대 컷(punch-in), ② 그 순간 다른 캐릭터 얼굴로 리액션 컷어웨이 해서 가린다. 패딩·외투 입기는 AI가 머리 위로 뒤집어씌우는 경우가 많아 컷어웨이가 효과적
 9. 생성 후 **프레임 단위 검수 필수**(얼굴 확대 포함). 오류 구간은 먼저 무료 편집(자르기·엔딩 사진)으로 해결 가능한지 본다
 
 ## 진행 순서

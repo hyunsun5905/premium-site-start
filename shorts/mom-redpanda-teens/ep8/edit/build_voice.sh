@@ -13,7 +13,10 @@ VF0="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=108
 SPLIT=7.4; A_LEN=9.04; B_LEN=6
 ffmpeg -v error -y -t $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/a1.mp4
 ffmpeg -v error -y -ss $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "crop=380:676:320:40,$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/a2.mp4
-norm $C/clip_B2.mp4 $B_LEN tmp/b.mp4
+# B: cut away to mom's smug face while the jacket flips over the cat's head (AI smear), then back to wide
+seg() { ffmpeg -v error -y -ss $2 -t $3 -i $C/clip_B2.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$4$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/$1.mp4; }
+seg b1 0 2.4 ""; seg b2 2.4 0.75 "crop=300:533:10:230,"; seg b3 3.15 2.9 ""
+ffmpeg -v error -y -i tmp/b1.mp4 -i tmp/b2.mp4 -i tmp/b3.mp4 -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac tmp/b.mp4
 ffmpeg -v error -y -i tmp/a1.mp4 -i tmp/a2.mp4 -i tmp/b.mp4 \
   -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -b:a 192k tmp/joined.mp4
@@ -26,9 +29,9 @@ LINES=(
   "m2|5.4|7.1|숏패딩이야! 가벼워!"
   "d2|7.45|9.0|기모야~ 따뜻해~"
   "m3|B0.3|B1.3|추운 사람~?"
-  "d3|B3.9|B5.0|…안 추운데."
+  "d3|B4.15|B5.2|…안 추운데."
 )
-END_T=B5.1
+END_T=B5.25
 
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1
 cap() { printf '%s' "$3" > tmp/cap$4.txt
