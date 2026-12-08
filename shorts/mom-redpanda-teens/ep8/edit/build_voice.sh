@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# EP8 padding war: clip A (entrance) + clip B (school gate), voice-first timing, captions, weather/time cards.
+set -euo pipefail
+cd "$(dirname "$0")"
+FONT=../../edit/fonts/Pretendard-ExtraBold.otf
+C=../clips; AU=../audio; OUT=../final; mkdir -p "$OUT" tmp
+
+norm() { ffmpeg -v error -y -t "$2" -i "$1" -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo \
+  -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p" \
+  -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k "$3"; }
+A_LEN=${A_LEN:-9}; B_LEN=${B_LEN:-6}
+norm $C/clip_A.mp4 $A_LEN tmp/a.mp4
+norm $C/clip_B.mp4 $B_LEN tmp/b.mp4
+ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 \
+  -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -b:a 192k tmp/joined.mp4
+
+# voice|start|caption-end|caption
+LINES=(
+  "m1|0.2|2.5|밖에 영하 8도야! 패딩 입어!"
+  "d1|2.6|4.6|엄마~ 패딩 오바야~"
+  "m2|4.7|6.4|숏패딩이야! 가벼워!"
+  "d2|6.5|8.4|기모야~ 따뜻해~"
+  "m3|9.3|10.4|추운 사람~?"
+  "d3|11.45|12.7|…안 추운데."
+)
+END_T=12.8
+
+args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1
+cap() { printf '%s' "$3" > tmp/cap$4.txt
+  VF+="drawtext=fontfile=$FONT:textfile=tmp/cap$4.txt:fontcolor=white:fontsize=64:borderw=6:bordercolor=black@0.9:shadowcolor=black@0.5:shadowx=0:shadowy=4:x=(w-text_w)/2:y=h*0.55:enable='between(t,$1,$2)',"; }
+for l in "${LINES[@]}"; do
+  IFS='|' read -r f s e t <<< "$l"
+  ms=$(echo "$s*1000/1" | bc)
+  args+=(-i "$AU/$f.wav")
+  fc+="[$n:a]loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
+  mix+="[v$n]"; cap "$s" "$e" "$t" $n; n=$((n+1))
+done
+fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"
+cap "$END_T" 99 "(.......)" end
+
+# weather card (morning) / time card (after school)
+card() { local s=$1 e=$2 t1=$3 t2=$4 k=$5; EC="enable='between(t,$s,$e)'"
+  printf '%s' "$t1" > tmp/k${k}a.txt; printf '%s' "$t2" > tmp/k${k}b.txt
+  VF+="drawbox=x=60:y=170:w=520:h=170:color=0x13131A@0.85:t=fill:$EC,"
+  VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}a.txt:fontcolor=0x9C9CA8:fontsize=34:x=95:y=195:$EC,"
+  VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}b.txt:fontcolor=0xF5F5F0:fontsize=64:x=95:y=245:$EC,"; }
+card 0 2.5 "오전 7:50 · 오늘 날씨" "-8°C" 1
+card $A_LEN $(echo "$A_LEN+1.6" | bc) "오후 4:20" "교문 앞" 2
+
+ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" \
+  -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -movflags +faststart "$OUT/ep8_padding.mp4"
+echo "done: $OUT/ep8_padding.mp4"
