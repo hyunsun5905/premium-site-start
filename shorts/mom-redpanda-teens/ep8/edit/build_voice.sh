@@ -8,36 +8,42 @@ C=../clips; AU=../audio; OUT=../final; mkdir -p "$OUT" tmp
 norm() { ffmpeg -v error -y -t "$2" -i "$1" -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo \
   -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p" \
   -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k "$3"; }
-A_LEN=${A_LEN:-7.55}; B_LEN=${B_LEN:-6}
-norm $C/clip_A.mp4 $A_LEN tmp/a.mp4
-norm $C/clip_B.mp4 $B_LEN tmp/b.mp4
-ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 \
-  -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" \
+# A: wide shot until the cat starts standing, then punch-in on her so the height jump vs mom stays off-screen
+VF0="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p"
+SPLIT=7.4; A_LEN=9.04; B_LEN=6
+ffmpeg -v error -y -t $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/a1.mp4
+ffmpeg -v error -y -ss $SPLIT -i $C/clip_A.mp4 -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo -vf "crop=380:676:320:40,$VF0" -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -c:a aac tmp/a2.mp4
+norm $C/clip_B2.mp4 $B_LEN tmp/b.mp4
+ffmpeg -v error -y -i tmp/a1.mp4 -i tmp/a2.mp4 -i tmp/b.mp4 \
+  -filter_complex "[0:v][0:a][1:v][1:a][2:v][2:a]concat=n=3:v=1:a=1[v][a]" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -c:a aac -b:a 192k tmp/joined.mp4
+A_LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/a1.mp4 | awk -v x=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/a2.mp4) '{printf "%.2f",$1+x}')
 
 # voice|start|caption-end|caption
 LINES=(
-  "m1|0.1|2.25|밖에 영하 8도야! 패딩 입어!"
-  "d1|2.3|4.2|엄마~ 패딩 오바야~"
-  "m2|4.25|5.85|숏패딩이야! 가벼워!"
-  "d2|5.9|7.55|기모야~ 따뜻해~"
-  "m3|7.85|8.9|추운 사람~?"
-  "d3|10.85|12.0|…안 추운데."
+  "m1|0.35|2.6|밖에 영하 8도야! 패딩 입어!"
+  "d1|3.2|5.2|엄마~ 패딩 오바야~"
+  "m2|5.4|7.1|숏패딩이야! 가벼워!"
+  "d2|7.45|9.0|기모야~ 따뜻해~"
+  "m3|B0.3|B1.3|추운 사람~?"
+  "d3|B3.9|B5.0|…안 추운데."
 )
-END_T=12.1
+END_T=B5.1
 
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1
 cap() { printf '%s' "$3" > tmp/cap$4.txt
   VF+="drawtext=fontfile=$FONT:textfile=tmp/cap$4.txt:fontcolor=white:fontsize=64:borderw=6:bordercolor=black@0.9:shadowcolor=black@0.5:shadowx=0:shadowy=4:x=(w-text_w)/2:y=h*0.55:enable='between(t,$1,$2)',"; }
 for l in "${LINES[@]}"; do
   IFS='|' read -r f s e t <<< "$l"
+  [[ $s == B* ]] && s=$(echo "$A_LEN+${s#B}" | bc); [[ $e == B* ]] && e=$(echo "$A_LEN+${e#B}" | bc)
   ms=$(echo "$s*1000/1" | bc)
   args+=(-i "$AU/$f.wav")
-  tempo=""; case $f in m1|d1|m2|d2) tempo="atempo=1.05,";; esac
+  tempo=""; [ "$f" = d2 ] && tempo="atempo=1.1,"
   fc+="[$n:a]${tempo}loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
   mix+="[v$n]"; cap "$s" "$e" "$t" $n; n=$((n+1))
 done
 fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"
+[[ $END_T == B* ]] && END_T=$(echo "$A_LEN+${END_T#B}" | bc)
 cap "$END_T" 99 "(.......)" end
 
 # weather card (morning) / time card (after school)
