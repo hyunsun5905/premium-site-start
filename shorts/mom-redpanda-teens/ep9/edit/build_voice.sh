@@ -16,10 +16,10 @@ A_LEN=$(ffprobe -v error -show_entries format=duration -of csv=p=0 tmp/a.mp4)
 # voice|start|caption-end|caption  (B-prefixed times are relative to clip B)
 LINES=(
   "m1|0.2|1.4|시험공부 다 했어?"
-  "s1|1.55|2.85|내가 알아서 할게~"
-  "m2|2.95|5.1|내일 학교 끝나고 엄마가 데리러 갈까?"
-  "s2|5.2|7.8|아~ 내가 알아서 한다고!"
-  "m3|7.9|9.75|…그래~ 다 알아서 해."
+  "s1|2.45|3.7|내가 알아서 할게~"
+  "m2|3.72|5.82|내일 학교 끝나고 엄마가 데리러 갈까?"
+  "s2|5.85|8.38|아~ 내가 알아서 한다고!"
+  "m3|8.4|10.05|…그래~ 다 알아서 해."
   "s3|B0.4|B3.25|엄마!! 왜 안 깨웠어!!"
   "m4|B5.0|B6.35|니가 다 알아서 한다며?"
 )
@@ -33,7 +33,8 @@ for l in "${LINES[@]}"; do
   IFS='|' read -r f s e t <<< "$l"; s=$(rel $s); e=$(rel $e)
   ms=$(echo "$s*1000/1" | bc)
   args+=(-i "$AU/$f.wav")
-  fc+="[$n:a]loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
+  tempo=""; [ "$f" = m3 ] && tempo="atempo=1.05,"
+  fc+="[$n:a]${tempo}loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
   mix+="[v$n]"; cap "$s" "$e" "$t" $n; n=$((n+1))
 done
 fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"

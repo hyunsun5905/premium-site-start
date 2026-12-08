@@ -31,6 +31,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP6: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep6_plug_v2_1796516349529_836c6405.mp4
 - EP7: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep7_exam_1796630460232_1f48977d.mp4
 - EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v6_1796727392973_f65cb0ab.mp4
+- EP9: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep9_alaseo_1796730716456_1916e542.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
