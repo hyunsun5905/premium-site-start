@@ -51,7 +51,7 @@ for l in "${LINES[@]}"; do
 done
 fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"
 [[ $END_T == B* ]] && END_T=$(echo "$A_LEN+${END_T#B}" | bc)
-cap "$END_T" 99 "(.......)" end
+cap "$END_T" 99 "고마운줄도 모르고...." end
 cap $(echo "$W_START+1.5"|bc) $A_LEN "뭐야… 다 패딩 입었잖아" walk
 
 # weather card (morning) / time card (after school)
