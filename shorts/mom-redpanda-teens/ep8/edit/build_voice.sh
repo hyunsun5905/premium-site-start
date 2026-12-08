@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# EP8 padding war: clip A (entrance) + clip B (school gate), voice-first timing, captions, weather/time cards.
+# EP8 padding war: A cut at 7.55s before the cat outgrows mom while standing; clip A (entrance) + clip B (school gate), voice-first timing, captions, weather/time cards.
 set -euo pipefail
 cd "$(dirname "$0")"
 FONT=../../edit/fonts/Pretendard-ExtraBold.otf
@@ -8,7 +8,7 @@ C=../clips; AU=../audio; OUT=../final; mkdir -p "$OUT" tmp
 norm() { ffmpeg -v error -y -t "$2" -i "$1" -f lavfi -t 30 -i anullsrc=r=48000:cl=stereo \
   -vf "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p" \
   -map 0:v -map 1:a -shortest -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k "$3"; }
-A_LEN=${A_LEN:-9}; B_LEN=${B_LEN:-6}
+A_LEN=${A_LEN:-7.55}; B_LEN=${B_LEN:-6}
 norm $C/clip_A.mp4 $A_LEN tmp/a.mp4
 norm $C/clip_B.mp4 $B_LEN tmp/b.mp4
 ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 \
@@ -17,14 +17,14 @@ ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 \
 
 # voice|start|caption-end|caption
 LINES=(
-  "m1|0.2|2.5|밖에 영하 8도야! 패딩 입어!"
-  "d1|2.6|4.6|엄마~ 패딩 오바야~"
-  "m2|4.7|6.4|숏패딩이야! 가벼워!"
-  "d2|6.5|8.4|기모야~ 따뜻해~"
-  "m3|9.3|10.4|추운 사람~?"
-  "d3|12.3|13.5|…안 추운데."
+  "m1|0.1|2.25|밖에 영하 8도야! 패딩 입어!"
+  "d1|2.3|4.2|엄마~ 패딩 오바야~"
+  "m2|4.25|5.85|숏패딩이야! 가벼워!"
+  "d2|5.9|7.55|기모야~ 따뜻해~"
+  "m3|7.85|8.9|추운 사람~?"
+  "d3|10.85|12.0|…안 추운데."
 )
-END_T=13.6
+END_T=12.1
 
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1
 cap() { printf '%s' "$3" > tmp/cap$4.txt
@@ -33,7 +33,8 @@ for l in "${LINES[@]}"; do
   IFS='|' read -r f s e t <<< "$l"
   ms=$(echo "$s*1000/1" | bc)
   args+=(-i "$AU/$f.wav")
-  fc+="[$n:a]loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
+  tempo=""; case $f in m1|d1|m2|d2) tempo="atempo=1.05,";; esac
+  fc+="[$n:a]${tempo}loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,adelay=${ms}|${ms}[v$n];"
   mix+="[v$n]"; cap "$s" "$e" "$t" $n; n=$((n+1))
 done
 fc+="${mix}amix=inputs=$n:normalize=0:duration=first,alimiter=limit=0.95[a]"

@@ -30,7 +30,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP5: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep5_birthday_v3_1796446382107_833b059a.mp4
 - EP6: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep6_plug_v2_1796516349529_836c6405.mp4
 - EP7: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep7_exam_1796630460232_1f48977d.mp4
-- EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_1796709799004_65cc5d89.mp4
+- EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v2_1796710237014_31cf645f.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -76,3 +76,5 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - TTS/음성인식 venv: 스크래치패드 `tts-venv` (세션이 바뀌면 재설치: `pip install torch librosa faster-whisper`)
 - 네트워크 허용됨: cdn.openart.ai, huggingface.co, us.aws.cdn.hf.co 등
 - 폰트: `shorts/mom-redpanda-teens/edit/fonts/Pretendard-ExtraBold.otf`
+- 목소리 자르기: `ffmpeg -ss 시작 -t 길이 -i voices.wav` 처럼 **-ss를 -i 앞에** (뒤에 두면 afade가 원본 시간 기준으로 걸려 대사가 무음이 됨 → EP8 첫 버전 대사 안 들림). 자른 뒤 volumedetect로 max_volume이 -91dB가 아닌지 확인
+- 일어서는 동작은 AI가 캐릭터 키를 키우는 경우가 있음(EP8 딸이 엄마보다 커짐) → 프롬프트에 "she stays shorter than mom (head at mom's shoulder height)" 명시
