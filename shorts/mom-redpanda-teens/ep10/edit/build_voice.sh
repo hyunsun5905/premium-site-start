@@ -18,11 +18,11 @@ LINES=(
   "d1|0.3|2.95|엄마, 중1 평균 용돈이 5만 원이래."
   "d2|3.05|4.45|나만 3만 원이야!"
   "m1|4.6|6.65|그래? 그럼 평균대로 하자~"
-  "d3|6.8|7.45|진짜?!"
+  "d3|6.6|7.4|진짜?!"
   "m2|B0.4|B2.5|중1 평균… 집안일도 하더라?"
-  "d4|B2.8|B4.85|…그냥 지금도 괜찮은 거 같아."
+  "d4|B3.9|B5.95|…그냥 지금도 괜찮은 거 같아."
 )
-END_T=B5.0
+END_T=B6.0
 rel() { [[ $1 == B* ]] && echo "$A_LEN+${1#B}" | bc || echo "$1"; }
 
 args=(-i tmp/joined.mp4); fc="[0:a]volume=0[bg];"; mix="[bg]"; VF=""; n=1
@@ -44,13 +44,15 @@ card() { local s=$1 e=$2 t1=$3 t2=$4 k=$5; EC="enable='between(t,$s,$e)'"
   VF+="drawbox=x=60:y=170:w=520:h=170:color=0x13131A@0.85:t=fill:$EC,"
   VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}a.txt:fontcolor=0x9C9CA8:fontsize=34:x=95:y=195:$EC,"
   VF+="drawtext=fontfile=$FONT:textfile=tmp/k${k}b.txt:fontcolor=0xF5F5F0:fontsize=64:x=95:y=245:$EC,"; }
-# chore-list card at the end (mom's counter-offer)
-CS=$(rel B5.0); EC="enable='gte(t,$CS)'"
-printf '%s' "중1 평균 집안일" > tmp/l0.txt; printf '%s' "☐ 설거지" > tmp/l1.txt; printf '%s' "☐ 빨래 개기" > tmp/l2.txt; printf '%s' "☐ 분리수거" > tmp/l3.txt
-VF+="drawbox=x=140:y=230:w=800:h=470:color=0xF8F7F4@0.96:t=fill:$EC,"
-VF+="drawbox=x=140:y=230:w=800:h=110:color=0xE8A33D@1:t=fill:$EC,"
-VF+="drawtext=fontfile=$FONT:textfile=tmp/l0.txt:fontcolor=0x0A0A0F:fontsize=58:x=(w-text_w)/2:y=255:$EC,"
-for i in 1 2 3; do VF+="drawtext=fontfile=$FONT:textfile=tmp/l$i.txt:fontcolor=0x0A0A0F:fontsize=60:x=230:y=$((300+i*100)):$EC,"; done
+# chore-list card over the laundry pile, from mom's counter-offer to the end (faces stay clear)
+CS=$(rel B2.6); EC="enable='gte(t,$CS)'"
+printf '%s' "중1 평균 집안일" > tmp/l0.txt; printf '%s' "설거지" > tmp/l1.txt; printf '%s' "빨래 개기" > tmp/l2.txt; printf '%s' "분리수거" > tmp/l3.txt
+VF+="drawbox=x=190:y=1190:w=700:h=430:color=0xF8F7F4@0.96:t=fill:$EC,"
+VF+="drawbox=x=190:y=1190:w=700:h=105:color=0xE8A33D@1:t=fill:$EC,"
+VF+="drawtext=fontfile=$FONT:textfile=tmp/l0.txt:fontcolor=0x0A0A0F:fontsize=56:x=(w-text_w)/2:y=1215:$EC,"
+for i in 1 2 3; do y=$((1235+i*95))
+  VF+="drawbox=x=260:y=$((y+6)):w=48:h=48:color=0x0A0A0F:t=5:$EC,"
+  VF+="drawtext=fontfile=$FONT:textfile=tmp/l$i.txt:fontcolor=0x0A0A0F:fontsize=58:x=340:y=$y:$EC,"; done
 
 ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" \
   -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -movflags +faststart "$OUT/ep10_allowance.mp4"

@@ -32,6 +32,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP7: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep7_exam_1796630460232_1f48977d.mp4
 - EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v6_1796727392973_f65cb0ab.mp4
 - EP9: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep9_alaseo_1796730716456_1916e542.mp4
+- EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -81,3 +82,4 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - 폰트: `shorts/mom-redpanda-teens/edit/fonts/Pretendard-ExtraBold.otf`
 - 목소리 자르기: `ffmpeg -ss 시작 -t 길이 -i voices.wav` 처럼 **-ss를 -i 앞에** (뒤에 두면 afade가 원본 시간 기준으로 걸려 대사가 무음이 됨 → EP8 첫 버전 대사 안 들림). 자른 뒤 volumedetect로 max_volume이 -91dB가 아닌지 확인
 - 일어서는 동작은 AI가 캐릭터 키를 키우는 경우가 있음(EP8 딸이 엄마보다 커짐) → 프롬프트에 "she stays shorter than mom (head at mom's shoulder height)" 명시
+- Pretendard에 ☐ 글리프 확인 불가 → 체크박스는 drawbox(t=5) 빈 사각형으로 그린다. 리스트 카드는 얼굴을 가리지 않게 화면 아래쪽(몸/소품 위)에 둔다.
