@@ -33,7 +33,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v6_1796727392973_f65cb0ab.mp4
 - EP9: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep9_alaseo_1796730716456_1916e542.mp4
 - EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
-- EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_1796990745772_472712cc.mp4
+- EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_v2_1796993540577_db1e6ec7.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -87,3 +87,4 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - 실사 배경 레퍼런스(버스 내부 등)는 사용자가 실제 사진을 주면 ChatGPT에 같이 첨부 → 공간 일관성이 크게 좋아짐 (EP11). 같은 장소 두 컷은 "첨부 이미지와 같은 방향에서 카메라만 앞으로" 식으로 방향을 고정하고, 반대 방향 구도는 ChatGPT가 자주 뒤집으니 화면 좌/우 위치로 명시한다. 다른 장면의 캐릭터 시트(엄마 등)를 첨부하면 그 캐릭터가 섞여 나옴 → 필요한 시트만 첨부.
 - 사람 캐릭터(버스 기사님 등)도 가능: "실제 사람, 50대 한국인 남성…"으로 쓰고 동물 가족과 섞어도 자연스러움.
 - ⚠️ EP11 실수: ① 카메라가 버스 뒤쪽을 보는 구도에서 "walks away along the aisle"이라고 써서 내리는 학생이 뒤쪽으로 걸어감 → **카메라 기준으로 출구 방향을 명시**("walks TOWARD the camera and exits past the camera, because the only door is at the front behind the camera"). ② 정류장에서 내리는 장면인데 창밖이 흘러가 버스가 달리는 중이 됨 → **"the bus is completely STOPPED; scenery outside the windows is frozen"** 필수. ③ 생성 전 체크리스트: 출입문 위치·이동 방향·차량 정지/주행·누가 어디로 나가는지를 프레임 이미지 기준으로 한 줄씩 확인하고, 생성 후 창밖 crop 타일로 정지 여부까지 검수.
+- 정지 프롬프트를 넣어도 Kling이 창밖을 흘려보낼 수 있음 → 카메라가 고정이면 **첫 프레임의 창밖 영역을 잘라 정지 패치로 overlay**(무료)해서 정지 상태로 만든다 (EP11 `clip_A_fix.mp4`). 시작 이미지의 표정·눈 상태(깨어 있음/잠)가 장면 시작 상태와 맞는지도 이미지 검수 때 반드시 확인.
