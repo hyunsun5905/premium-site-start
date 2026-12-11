@@ -33,6 +33,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP8: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep8_padding_v6_1796727392973_f65cb0ab.mp4
 - EP9: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep9_alaseo_1796730716456_1916e542.mp4
 - EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
+- EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_1796990745772_472712cc.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -83,3 +84,5 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - 목소리 자르기: `ffmpeg -ss 시작 -t 길이 -i voices.wav` 처럼 **-ss를 -i 앞에** (뒤에 두면 afade가 원본 시간 기준으로 걸려 대사가 무음이 됨 → EP8 첫 버전 대사 안 들림). 자른 뒤 volumedetect로 max_volume이 -91dB가 아닌지 확인
 - 일어서는 동작은 AI가 캐릭터 키를 키우는 경우가 있음(EP8 딸이 엄마보다 커짐) → 프롬프트에 "she stays shorter than mom (head at mom's shoulder height)" 명시
 - Pretendard에 ☐ 글리프 확인 불가 → 체크박스는 drawbox(t=5) 빈 사각형으로 그린다. 리스트 카드는 얼굴을 가리지 않게 화면 아래쪽(몸/소품 위)에 둔다.
+- 실사 배경 레퍼런스(버스 내부 등)는 사용자가 실제 사진을 주면 ChatGPT에 같이 첨부 → 공간 일관성이 크게 좋아짐 (EP11). 같은 장소 두 컷은 "첨부 이미지와 같은 방향에서 카메라만 앞으로" 식으로 방향을 고정하고, 반대 방향 구도는 ChatGPT가 자주 뒤집으니 화면 좌/우 위치로 명시한다. 다른 장면의 캐릭터 시트(엄마 등)를 첨부하면 그 캐릭터가 섞여 나옴 → 필요한 시트만 첨부.
+- 사람 캐릭터(버스 기사님 등)도 가능: "실제 사람, 50대 한국인 남성…"으로 쓰고 동물 가족과 섞어도 자연스러움.
