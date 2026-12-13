@@ -34,7 +34,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP9: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep9_alaseo_1796730716456_1916e542.mp4
 - EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
 - EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_v2_1796993540577_db1e6ec7.mp4
-- EP12 「먹을 거 없어」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_fridge_1797133720636_501f680a.mp4
+- EP12 「먹을 거 없어」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_fridge_v2_1797137022908_c906223d.mp4 (v2: 마지막 멘트 「왜 엄마 눈에만 보일까~」)
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -91,3 +91,7 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - ⚠️ EP11 실수: ① 카메라가 버스 뒤쪽을 보는 구도에서 "walks away along the aisle"이라고 써서 내리는 학생이 뒤쪽으로 걸어감 → **카메라 기준으로 출구 방향을 명시**("walks TOWARD the camera and exits past the camera, because the only door is at the front behind the camera"). ② 정류장에서 내리는 장면인데 창밖이 흘러가 버스가 달리는 중이 됨 → **"the bus is completely STOPPED; scenery outside the windows is frozen"** 필수. ③ 생성 전 체크리스트: 출입문 위치·이동 방향·차량 정지/주행·누가 어디로 나가는지를 프레임 이미지 기준으로 한 줄씩 확인하고, 생성 후 창밖 crop 타일로 정지 여부까지 검수.
 - 정지 프롬프트를 넣어도 Kling이 창밖을 흘려보낼 수 있음 → 카메라가 고정이면 **첫 프레임의 창밖 영역을 잘라 정지 패치로 overlay**(무료)해서 정지 상태로 만든다 (EP11 `clip_A_fix.mp4`). 시작 이미지의 표정·눈 상태(깨어 있음/잠)가 장면 시작 상태와 맞는지도 이미지 검수 때 반드시 확인.
 - 냉장고 속 시점(카메라가 냉장고 안 선반) 같은 "물건 시점" 구도가 잘 먹힘: 코앞 소품이 웃음 포인트를 바로 보여줌 (EP12). 손으로 물건을 하나씩 꺼내는 동작은 오류가 잦으니, 결과물(요리 완성 장면)로 컷을 넘기는 편이 안전.
+- **입모양 주의:** Kling은 목소리를 듣지 않고 프롬프트대로 입을 움직임 → 대사보다 입이 길게 움직임. 프롬프트에 대사별 초 구간 + "mouth closed when not speaking" + 말 안 하는 캐릭터 "mouth closed the whole time"을 꼭 넣는다.
+- **Seedance 2.0 element2video + 오디오 참조는 립싱크 안 됨 (EP12, 245 크레딧 실패):** 넣은 목소리를 무시하고 대사를 스스로 지어내 7초 내내 엄마가 말함. 다시 쓰지 말 것.
+- **소품 연속성:** 컷 사이 같은 물건(바나나우유 병 등)은 모양이 같아야 함. 두 번째 이미지 만들 때 첫 이미지를 같이 첨부하고 "같은 병" 명시.
+- 엄마 대사는 비꼬기보다 능청·애정 톤 ("왜 엄마 눈에만 보일까~").
