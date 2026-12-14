@@ -35,7 +35,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
 - EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_v2_1796993540577_db1e6ec7.mp4
 - EP12 「눈뜬 장님둘」 (최종, Seedance 컷 B): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_final_seedance_1797137639456_b6c5c34d.mp4
-- EP13 「1초 답장」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_v5_1797215729792_5299152c.mp4
+- EP13 「1초 답장」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_v6_1797215946282_8d501003.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
