@@ -10,11 +10,8 @@ enc=(-c:v libx264 -crf 18 -pix_fmt yuv420p -an)
 # 1) walking, gaming
 ffmpeg -v error -y -ss 0 -t 2.3 -i $C/clip_A.mp4 -vf "$VF0" "${enc[@]}" tmp/s1.mp4
 
-# 2) phone POV: banner drops in, flies off left with the swipe (covers Kling's garbled mini banner)
-ffmpeg -v error -y -ss 0.5 -t 2.12 -i $C/clip_A2.mp4 -loop 1 -i $O/noti_s.png -filter_complex \
-"[0:v]$VF0[v];[1:v]format=rgba,fade=t=in:st=0.1:d=0.12:alpha=1[n];\
-[v][n]overlay=x='260-36*t-900*max(0,(t-1.97)/0.13)':y='608-240*max(0,1-(t-0.1)/0.18)':enable='between(t,0.1,2.12)':shortest=1,format=yuv420p" \
-"${enc[@]}" tmp/s2.mp4
+# 2) phone POV: the in-phone notification gets swiped away by hand (no floating overlay)
+ffmpeg -v error -y -ss 0.6 -t 2.12 -i $C/clip_A2.mp4 -vf "$VF0" "${enc[@]}" tmp/s2.mp4
 
 # 3) mom: sent bubbles read-but-ignored, then pizza bubble
 ffmpeg -v error -y -ss 0 -t 4.6 -i $C/clip_B.mp4 -i $O/m_b1.png -i $O/m_b2.png -i $O/m_b3.png -i $O/one.png -filter_complex \
@@ -41,7 +38,7 @@ LINES=(
   "m2|7.32|8.4|피자 시킬까?"
   "m3|11.52|13.06|답장은 1초네"
 )
-DINGS=(2.42 8.32 10.37 10.62 10.87)
+DINGS=(2.58 8.32 10.37 10.62 10.87)
 
 args=(-i tmp/joined.mp4 -f lavfi -t 14 -i anullsrc=r=48000:cl=stereo); fc=""; mix=""; VF=""; n=2
 for l in "${LINES[@]}"; do
