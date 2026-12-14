@@ -35,6 +35,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP10 「용돈 협상」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep10_allowance_1796801102590_de296098.mp4
 - EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_v2_1796993540577_db1e6ec7.mp4
 - EP12 「눈뜬 장님둘」 (최종, Seedance 컷 B): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_final_seedance_1797137639456_b6c5c34d.mp4
+- EP13 「1초 답장」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_1797214435086_7c8169f7.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -95,3 +96,6 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - **Seedance 2.0 element2video + 오디오 참조는 립싱크 안 됨 (EP12, 245 크레딧):** 넣은 목소리를 무시하고 대사를 스스로 지어냄. 그래도 영상 자체(병 모양, 자연스러운 동작)는 좋아서 최종에 사용함 → 생성된 영상에서 **누구 입이 언제 움직이는지 얼굴 크롭으로 확인한 뒤, 대사를 그 구간에 맞춰 배치**하고, 다른 캐릭터 입이 벌어진 구간은 화자 펀치인으로 가린다. 버리기 전에 사용자에게 먼저 보여줄 것.
 - **소품 연속성:** 컷 사이 같은 물건(바나나우유 병 등)은 모양이 같아야 함. 두 번째 이미지 만들 때 첫 이미지를 같이 첨부하고 "같은 병" 명시.
 - 엄마 대사는 비꼬기보다 능청·애정 톤 ("왜 엄마 눈에만 보일까~").
+- **문자·카톡 장면 (EP13):** 폰 화면은 이미지에서 뒷면으로, 메시지는 편집에서 PIL 말풍선/알림 PNG로 띄운다 (글자 깨짐 방지). 문자로 답하는 캐릭터는 대사 없이 표정만 → 입모양 문제 없음.
+- **같은 사진 하나로 앞뒤 표정이 바뀌는 긴 클립(8초)을 만들고 중간에 다른 컷을 끼워 잘라 쓰면** 장소·옷 연속성이 완벽하고 이미지·크레딧도 아낀다.
+- 폰 POV 컷에서 Kling이 화면에 가짜 알림(뭉개진 글자)을 그려 넣을 수 있음 → 직접 만든 알림 PNG로 덮고, 손 스와이프 타이밍에 맞춰 날려 보낸다.
