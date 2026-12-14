@@ -56,11 +56,6 @@ for d in "${DINGS[@]}"; do
 done
 fc+="[1:a]${mix}amix=inputs=$((n-1)):normalize=0:duration=first,alimiter=limit=0.95[a]"
 
-printf '%s' "밤 10:10 · 학원 끝나고 집 가는 길" > tmp/k1.txt
-EC="enable='between(t,0,2.2)'"
-VF+="drawbox=x=60:y=170:w=iw-120:h=130:color=0x13131A@0.85:t=fill:$EC,"
-VF+="drawtext=fontfile=$FONT:textfile=tmp/k1.txt:fontcolor=0xF5F5F0:fontsize=52:x=(w-text_w)/2:y=207:$EC,"
-
 ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" -t 13.06 \
   -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -movflags +faststart "$OUT/ep13_reply.mp4"
 echo "done: $OUT/ep13_reply.mp4"
