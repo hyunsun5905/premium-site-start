@@ -11,8 +11,10 @@ enc=(-c:v libx264 -crf 18 -pix_fmt yuv420p -an)
 ffmpeg -v error -y -ss 0 -t 2.3 -i $C/clip_A.mp4 -vf "$VF0" "${enc[@]}" tmp/s1.mp4
 
 # 2) phone POV: the in-phone notification gets swiped away by hand (no floating overlay)
-# cut before the hand's sideways swipe: the message pops up in-phone and he just keeps gaming
-ffmpeg -v error -y -ss 0.6 -t 1.65 -i $C/clip_A2.mp4 -vf "$VF0" "${enc[@]}" tmp/s2.mp4
+# message pops up in-phone; the hand swipe (clip 2.2-2.8s) is shown at half speed so it reads clearly
+ffmpeg -v error -y -ss 0.25 -t 2.55 -i $C/clip_A2.mp4 -filter_complex \
+"[0:v]split[a][b];[a]trim=0:1.95,setpts=PTS-STARTPTS[n];[b]trim=1.95:2.55,setpts=2*(PTS-STARTPTS)[s];[n][s]concat=n=2:v=1,$VF0" \
+"${enc[@]}" tmp/s2.mp4
 
 # 3) mom: sent bubbles read-but-ignored, then pizza bubble
 ffmpeg -v error -y -ss 0 -t 4.6 -i $C/clip_B.mp4 -i $O/m_b1.png -i $O/m_b2.png -i $O/m_b3.png -i $O/one.png -filter_complex \
@@ -35,11 +37,11 @@ ffmpeg -v error -y -f lavfi -i "sine=f=1318:d=0.12" -f lavfi -i "sine=f=1760:d=0
 
 # voice|start|caption-end|caption   (periods stripped)
 LINES=(
-  "m1|4.25|6.13|읽고 답이 없네…"
-  "m2|6.85|7.93|피자 시킬까?"
-  "m3|11.05|12.59|답장은 1초네"
+  "m1|5.75|7.63|읽고 답이 없네…"
+  "m2|8.35|9.43|피자 시킬까?"
+  "m3|12.55|14.09|답장은 1초네"
 )
-DINGS=(2.58 7.85 9.9 10.15 10.4)
+DINGS=(2.93 9.35 11.4 11.65 11.9)
 
 args=(-i tmp/joined.mp4 -f lavfi -t 15 -i anullsrc=r=48000:cl=stereo); fc=""; mix=""; VF=""; n=2
 for l in "${LINES[@]}"; do
@@ -54,6 +56,6 @@ for d in "${DINGS[@]}"; do
 done
 fc+="[1:a]${mix}amix=inputs=$((n-1)):normalize=0:duration=first,alimiter=limit=0.95[a]"
 
-ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" -t 12.59 \
+ffmpeg -v error -y "${args[@]}" -filter_complex "$fc;[0:v]${VF%,}[vout]" -map "[vout]" -map "[a]" -t 14.09 \
   -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -movflags +faststart "$OUT/ep13_reply.mp4"
 echo "done: $OUT/ep13_reply.mp4"
