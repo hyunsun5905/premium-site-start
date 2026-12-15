@@ -17,3 +17,24 @@
 ## Fish Audio
 - 엄마: 엄마는 준비 끝~
 - 딸: 엄마 빨리! 늦겠어!!
+
+## v2 재생성 프롬프트 (화장품 잔여물 방지)
+
+### A 엄마 (5초)
+LOCKED-OFF STATIC CAMERA, bright Saturday morning bathroom. Background, sink, towel, window and the bottles on the counter are frozen and identical to the first frame. The red panda mom: pink volume hair roller stays on top of her head in every frame, brown eyes, beige t-shirt, brown sweatpants. She does a quick, casual skincare routine at the mirror.
+0-1.2s: she lightly taps the cotton pad on her cheek once and drops it on the counter.
+1.2-2.2s: she squeezes a tiny drop of clear lotion into her palm, rubs her palms together and presses both palms on her cheeks; the lotion is invisible and absorbs instantly.
+2.2-3.4s: she dots a pea-sized bit of sunscreen on her fingertip and quickly pats it on her cheeks; it vanishes into the fur immediately.
+IMPORTANT: no white cream, foam, streaks, blobs or residue ever appear on her face or fur. Her fur looks exactly as clean as in the first frame in every frame.
+Her mouth stays closed from 0 to 3.7s. 3.7-5s: she drops her paws, looks into the camera with a proud grin and says one short cheerful line, mouth moving only 3.8-4.9s.
+No text, no subtitles, no camera shake, no extra props.
+
+### B 딸 (5초)
+LOCKED-OFF STATIC CAMERA. Bedroom, desk, mirror and makeup items are frozen and identical to the first frame. The cat girl: NO glasses, dark brown bob with bangs, green eyes, heart-print top. She does her makeup slowly and carefully, deeply focused on the round mirror.
+0-0.6s: she sets the blush brush down on the desk.
+0.6-1.6s: she gently pats clear skincare essence on her cheeks with her fingertips; it absorbs instantly and nothing is visible.
+1.6-2.7s: she softly taps a cushion compact puff on her cheeks; her face only looks slightly smoother and more even, with no beige streaks or patches.
+2.7-3.8s: she picks the blush brush back up and sweeps it on her cheek; a soft, subtle, evenly blended pink glow appears on the apples of her cheeks.
+3.8-5s: she carefully applies pink lipstick; her lips become neatly tinted, then she checks the mirror with a small satisfied look.
+IMPORTANT: no makeup residue, streaks, blobs, smudges or powder clouds on her face in any frame; her face looks clean and natural. Mouth closed, she does not speak.
+No text, no subtitles, no camera shake.
