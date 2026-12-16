@@ -36,6 +36,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP11 「셔틀 5단지」: https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep11_shuttle_v2_1796993540577_db1e6ec7.mp4
 - EP12 「눈뜬 장님둘」 (최종, Seedance 컷 B): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_final_seedance_1797137639456_b6c5c34d.mp4
 - EP13 「답장 속도 차이」 (최종): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_v6_1797215946282_8d501003.mp4
+- EP14 「준비 시간 차이」 (최종 v7, 910 크레딧 중 455 낭비): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep14_prep_v7_1797322323333_46d7f7be.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -111,6 +112,14 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 3. 시작 이미지 속 손에 든 물건과 프롬프트 첫 동작이 맞는지 확인한다 (B 이미지는 블러셔 브러시를 들고 시작 → 첫 동작은 내려놓기)
 4. 결과물이 눈에 보여야 하는 변화는 **은은하게** 쓴다 ("soft subtle tint", "slightly smoother")
 5. 사용자에게 프롬프트 요점과 위험 요소를 보여 준 뒤 생성한다
+
+## 무료 살리기 편집 기술 (EP14) — 크레딧 쓰지 않고 오류 컷을 살릴 때
+- 깨끗한 앞부분만 잘라 정방향→역방향→정방향으로 이어 붙여 길이를 확보 (엄마 화장솜 0.62초 → 1.9초)
+- 오류(손잡이 색, 얼굴 얼룩)는 **클로즈업 크롭으로 프레임 밖으로** 밀어낸다. 여러 클립에서 깨끗한 동작만 모아 몽타주로 짠다
+- 클로즈업은 고개 움직임이 3배로 커져 흔들려 보임 → `edit/track_crop.py`로 **얼굴 패치를 추적해 크롭이 얼굴을 따라가게** 한다 (손이 가리지 않는 코·눈 패치). 추적이 튀면 고정 크롭으로 되돌린다. 흔들림은 프레임 간 phaseCorrelate로 수치 확인
+- 키 차이가 깨지는 구간은 키가 작은 캐릭터를 빼고 다른 캐릭터만 펀치인
+- **대사는 말하는 사람 장면 안에서 끝나게**(필요하면 atempo 1.1~1.15), 자막도 그 장면 안에만
+- 편집 후 반드시 `ffprobe`로 오디오 길이 확인 (EP14 v7 첫 빌드에서 오디오가 0.01초로 깨짐 → 목소리는 wav로 먼저 섞고 mux)
 
 ## 다시 제안하지 말 것 (사용자가 재미없다고 함)
 - 「5분만」(아침 기상), 「엄마 오지 마」(학원 앞 헤어롤 마중), 「어제는 미안해」(용돈 카톡), 「엄마 이거 어디 있어」(목에 건 헤드셋), 「용돈 협상」, 「철벽 포옹」, 「생각보다 잘 봤어」(시험 점수)
