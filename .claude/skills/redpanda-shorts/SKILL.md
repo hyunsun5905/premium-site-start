@@ -60,6 +60,7 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 1. **캐릭터 고정 문장** (매 프롬프트 맨 앞에 등장 캐릭터별로):
    - 아들: "The otter boy wears black thick-rimmed glasses ON HIS FACE IN EVERY SINGLE FRAME; the glasses never disappear, slip off or change. White headphones stay around his neck."
    - 딸: "The cat girl has NO glasses, NO earbuds unless stated; dark brown bob with bangs; green eyes."
+   - 딸 목 (EP15 사용자 요청): ChatGPT 이미지·영상 프롬프트에 "Her neck and throat fur is soft cream-white with NO dark stripes." 를 항상 넣는다 (목 줄무늬가 거슬림)
    - 엄마: "Pink volume hair roller stays on top of her head in every frame; brown eyes."
    - **키 고정 (EP14 사용자 요청)**: 딸(중1)은 항상 엄마보다 작다. 둘이 함께 나오면 반드시: "The cat girl is clearly SHORTER than the red panda mom: the top of the girl's head (ears included) only reaches the mom's chin/shoulder level in every frame, even when they stand side by side." ChatGPT 이미지에도 같은 문장. 생성 후 나란히 선 프레임에서 키 검수
 2. **손이 얼굴을 가리는 동작 금지**: 안경·얼굴 앞 손짓은 오류 원인. "Hand gestures stay below chin level, never cover or touch the face/glasses." 빠른 손짓 장면은 "gestures moderately" 로 완화
