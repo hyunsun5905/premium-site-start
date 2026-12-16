@@ -2,7 +2,7 @@
 # free still preview: caller badges, ring, captions (no credits)
 set -e
 FONT=../../edit/fonts/Pretendard-ExtraBold.otf
-seg(){ ffmpeg -v error -y -framerate 30 -loop 1 -t $3 -i ../assets/$2 -vf "scale=1080:1920:flags=lanczos,zoompan=z='1+0.0008*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,format=yuv420p" -t $3 tmp/$1.mp4; }
+seg(){ ffmpeg -v error -y -framerate 30 -loop 1 -t $3 -i ../assets/$2 -vf "scale=1080:1920:flags=lanczos,zoompan=z='1+0.0008*on':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p" -t $3 tmp/$1.mp4; }
 seg a frame_A.png 3; seg b frame_B.png 8; seg c frame_C.png 5
 ffmpeg -v error -y -i tmp/a.mp4 -i tmp/b.mp4 -i tmp/c.mp4 -filter_complex "[0][1][2]concat=n=3:v=1[v]" -map "[v]" tmp/base.mp4
 BAD=( "t_mart|0|3" "call_mom|3|5.4" "call_bf|5.4|7.6" "call_bf2|7.6|11" )
