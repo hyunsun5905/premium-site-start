@@ -17,7 +17,7 @@ FC+=";[v$k]${VF%,}[out]"
 ffmpeg -v error -y $IN -filter_complex "$FC" -map "[out]" -c:v libx264 -crf 20 -pix_fmt yuv420p -t 16 tmp/mock_v.mp4
 # phone ring: two short bursts of a dual tone
 ffmpeg -v error -y -f lavfi -i "sine=f=1046:d=1.4" -f lavfi -i "sine=f=1318:d=1.4" -filter_complex "[0][1]amix=2,volume='if(lt(mod(t,0.7),0.45),0.5,0)':eval=frame,adelay=5500|5500,apad" -t 16 tmp/ring.wav
-ffmpeg -v error -y -i tmp/ring.wav -i ../audio/m1.wav -i ../audio/d2.wav -i ../audio/d3.wav -i ../audio/d4.wav -filter_complex \
+ffmpeg -v error -y -i tmp/ring.wav -i ../audio/m1_low.wav -i ../audio/d2.wav -i ../audio/d3.wav -i ../audio/d4.wav -filter_complex \
 "[1]adelay=490|490[a];[2]adelay=3400|3400[b];[3]adelay=7910|7910[c];[4]adelay=13320|13320[d];[0][a][b][c][d]amix=5:normalize=0,apad" -t 16 tmp/mix.wav
 ffmpeg -v error -y -i tmp/mock_v.mp4 -i tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k ../final/ep15_mockup.mp4
 echo done
