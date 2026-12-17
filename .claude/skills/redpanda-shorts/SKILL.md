@@ -37,6 +37,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP12 「눈뜬 장님둘」 (최종, Seedance 컷 B): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep12_final_seedance_1797137639456_b6c5c34d.mp4
 - EP13 「답장 속도 차이」 (최종): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_v6_1797215946282_8d501003.mp4
 - EP14 「준비 시간 차이」 (최종 v7, 910 크레딧 중 455 낭비): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep14_prep_v7_1797322323333_46d7f7be.mp4
+- EP15 「전화 목소리 차이」 (최종 v3, Kling 560 + PixVerse 컷 B 112): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep15_v3_1797469836218_5849d21b.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -113,6 +114,13 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 3. 시작 이미지 속 손에 든 물건과 프롬프트 첫 동작이 맞는지 확인한다 (B 이미지는 블러셔 브러시를 들고 시작 → 첫 동작은 내려놓기)
 4. 결과물이 눈에 보여야 하는 변화는 **은은하게** 쓴다 ("soft subtle tint", "slightly smoother")
 5. 사용자에게 프롬프트 요점과 위험 요소를 보여 준 뒤 생성한다
+
+## 이야기 논리 점검 (EP15 교훈) — 시나리오·편집 때 매번
+- 캐릭터가 **누가 연락했는지 보고 반응**하면, 반응 전에 반드시 화면을 보여준다: 폰을 드는 장면 → PIL로 만든 폰 화면 POV 인서트(`ep15/edit/make_insert.py`, 「전화 왔어요 / 이름」) → 반응. 엎어 둔 폰을 보고 반가워하면 말이 안 된다
+- **특정 인물에게 하는 대사는 그 인물을 쳐다보는 구간에** 넣는다 (엄마한테 하는 "…왜"를 전화에 대고 하면 안 됨)
+- 반가움·설렘은 표정만으로 약하면 머리 옆 하트 PNG가 떠올랐다 사라지는 효과(0.9초)로 보강
+- 귀여움: Kling이 딸을 눈 튀어나오고 이빨 보이는 큰 웃음으로 만들어 사용자가 싫어함 → 영상 프롬프트에 "No big open-mouth grin, no showing teeth, no bulging or oversized eyes; small soft mouth, closed-lip smile" 항상 넣는다
+- **저렴한 대안 모델**: PixVerse V6 image2video 720p 8초 112크레딧(Kling 280) — 얼굴 유지·폰 방향 모두 양호, 소리 없음. Vivix W1 720p 8초 40크레딧(미검증, 9:16 지원)
 
 ## 무료 살리기 편집 기술 (EP14) — 크레딧 쓰지 않고 오류 컷을 살릴 때
 - 깨끗한 앞부분만 잘라 정방향→역방향→정방향으로 이어 붙여 길이를 확보 (엄마 화장솜 0.62초 → 1.9초)
