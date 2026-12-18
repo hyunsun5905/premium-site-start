@@ -38,6 +38,8 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP13 「답장 속도 차이」 (최종): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep13_reply_v6_1797215946282_8d501003.mp4
 - EP14 「준비 시간 차이」 (최종 v7, 910 크레딧 중 455 낭비): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep14_prep_v7_1797322323333_46d7f7be.mp4
 - EP15 「전화 목소리 차이」 (최종 v3, Kling 560 + PixVerse 컷 B 112): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep15_v3_1797469836218_5849d21b.mp4
+- EP16 「체크메이트」 (v1, PixVerse 252): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep16_v1_1797479821650_e37c6da7.mp4
+- EP17 「엄마 이거 먹어도 돼?」 (v1, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v1_1797602284413_a447983b.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -136,3 +138,10 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 ## 다시 제안하지 말 것 (사용자가 재미없다고 함)
 - 「5분만」(아침 기상), 「엄마 오지 마」(학원 앞 헤어롤 마중), 「어제는 미안해」(용돈 카톡), 「엄마 이거 어디 있어」(목에 건 헤드셋), 「용돈 협상」, 「철벽 포옹」, 「생각보다 잘 봤어」(시험 점수)
 - 새 아이디어는 이 목록과 겹치지 않게, 실제 사춘기 일상에서 찾는다.
+
+## Veo 3.1 lite 메모 (EP17)
+- image2video 720p 9:16 소리 없음: 4초 80 / 6초 120 / 8초 160 크레딧 (길이는 4·6·8만). 동시에 영상 4개까지만 생성됨 → 5번째는 하나 끝난 뒤 제출
+- 얼굴·옷 유지 좋음, 입 움직임 뚜렷함. 대신 **엄마 눈이 초록색으로 바뀌는 경우** 있음 → `ep17/edit/fix_eyes.py`(초록 홍채 고리만 찾아 갈색으로, 무료)로 고침. 생성 후 원본 이미지와 눈 색 비교 필수
+- 노트북 뒷면에 **이상한 글자**가 생길 수 있음 → 같은 클립의 깨끗한 프레임 조각을 덮어 가림 (B1_fix)
+- 들고 있던 물건이 끝부분에 프레임 밖으로 떨어지거나 사라짐(요거트·빵) → 사라지기 전까지만 사용
+- 넓은 컷에서 아들이 "폰만 보기" 지시를 무시하고 엄마를 쳐다볼 수 있음
