@@ -39,7 +39,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP14 「준비 시간 차이」 (최종 v7, 910 크레딧 중 455 낭비): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep14_prep_v7_1797322323333_46d7f7be.mp4
 - EP15 「전화 목소리 차이」 (최종 v3, Kling 560 + PixVerse 컷 B 112): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep15_v3_1797469836218_5849d21b.mp4
 - EP16 「체크메이트」 (v1, PixVerse 252): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep16_v1_1797479821650_e37c6da7.mp4
-- EP17 「엄마 이거 먹어도 돼?」 (v1, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v1_1797602284413_a447983b.mp4
+- EP17 「엄마 이거 먹어도 돼?」 (v2, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v2_1797638914410_a23480c7.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -145,3 +145,5 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - 노트북 뒷면에 **이상한 글자**가 생길 수 있음 → 같은 클립의 깨끗한 프레임 조각을 덮어 가림 (B1_fix)
 - 들고 있던 물건이 끝부분에 프레임 밖으로 떨어지거나 사라짐(요거트·빵) → 사라지기 전까지만 사용
 - 넓은 컷에서 아들이 "폰만 보기" 지시를 무시하고 엄마를 쳐다볼 수 있음
+- **노트북 방향 검수 (EP17 v2 교훈):** 이미지에서 노트북 뒷면이 카메라를 향하는데 키보드도 카메라 쪽에 보이면 말이 안 됨 → 이미지 검수 때 확인. 이미 만들었으면 키보드 위까지 잘라서(펀치인) 가린다
+- **대답 논리:** 아들이 "먹어도 돼?" 물으면 엄마는 먼저 허락("…어, 먹어")하고 그다음에 "…방은 치웠어?" — 질문에 엉뚱한 답으로 바로 넘어가지 않기
