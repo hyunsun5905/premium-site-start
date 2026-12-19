@@ -42,5 +42,5 @@ ffmpeg -v error -y -ss 0.6 -i $A/m5.wav tmp/m5t.wav
 ffmpeg -v error -y -f lavfi -i anullsrc=r=44100:cl=mono -i tmp/r1.wav -i tmp/r2.wav -i tmp/beep.wav -i tmp/m1f.wav -i $A/s1.wav -i $A/m2.wav -i $A/s2.wav -i $A/m3.wav -i $A/m4.wav -i $A/s3.wav -i $A/m3.wav -i tmp/m5t.wav -filter_complex \
 "[1]adelay=5200|5200[r1];[2]adelay=14050|14050[r2];[3]adelay=25300|25300[bp];[4]adelay=150|150[a];[5]adelay=2500|2500[b];[6]adelay=6850|6850[c];[7]adelay=9450|9450[d];[8]adelay=11850|11850[e];[9]adelay=16100|16100[f];[10]adelay=17400|17400[g];[11]adelay=19800|19800[h];[12]adelay=21700|21700[i];[0][r1][r2][bp][a][b][c][d][e][f][g][h][i]amix=13:normalize=0" -t $DUR -ar 44100 tmp/mix.wav
 mkdir -p ../final
-ffmpeg -v error -y -i tmp/final_v.mp4 -i tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../final/ep17_v5.mp4
-ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ../final/ep17_v5.mp4
+ffmpeg -v error -y -i tmp/final_v.mp4 -i tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../final/ep17_v6.mp4
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ../final/ep17_v6.mp4
