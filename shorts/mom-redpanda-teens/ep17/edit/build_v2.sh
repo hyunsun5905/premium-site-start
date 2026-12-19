@@ -5,8 +5,9 @@ FONT=../../edit/fonts/Pretendard-ExtraBold.otf
 C=../clips
 VF0="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,setsar=1,format=yuv420p"
 cut(){ ffmpeg -v error -y -ss $3 -t $4 -i $C/$2 -vf "${5:+$5,}$VF0" -an -c:v libx264 -crf 14 tmp/$1.mp4; }
-BC="crop=540:960:90:0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6:5:5:0"   # hide the impossible keyboard deck; sharpen the 1.33x zoom
-BZ="crop=480:853:120:70,scale=1080:1920:flags=lanczos,unsharp=5:5:0.7:5:5:0"  # closer cut-in for the repeated answer
+ATA="atadenoise=0a=0.08:0b=0.16:1a=0.08:1b=0.16:s=7"  # calms Veo fur/roller-mesh shimmer without ghosting
+BC="$ATA,crop=540:960:90:0,scale=1080:1920:flags=lanczos,unsharp=5:5:0.3:5:5:0"   # hide the impossible keyboard deck
+BZ="$ATA,crop=480:853:120:70,scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0"  # closer cut-in for the repeated answer
 cut g1 A.mp4 0 4.7
 cut g2 B1_fix.mp4 0 4.4 $BC
 cut g3 C1.mp4 0 2.6
@@ -41,5 +42,5 @@ ffmpeg -v error -y -ss 0.6 -i $A/m5.wav tmp/m5t.wav
 ffmpeg -v error -y -f lavfi -i anullsrc=r=44100:cl=mono -i tmp/r1.wav -i tmp/r2.wav -i tmp/beep.wav -i tmp/m1f.wav -i $A/s1.wav -i $A/m2.wav -i $A/s2.wav -i $A/m3.wav -i $A/m4.wav -i $A/s3.wav -i $A/m3.wav -i tmp/m5t.wav -filter_complex \
 "[1]adelay=5200|5200[r1];[2]adelay=14050|14050[r2];[3]adelay=25300|25300[bp];[4]adelay=150|150[a];[5]adelay=2500|2500[b];[6]adelay=6850|6850[c];[7]adelay=9450|9450[d];[8]adelay=11850|11850[e];[9]adelay=16100|16100[f];[10]adelay=17400|17400[g];[11]adelay=19800|19800[h];[12]adelay=21700|21700[i];[0][r1][r2][bp][a][b][c][d][e][f][g][h][i]amix=13:normalize=0" -t $DUR -ar 44100 tmp/mix.wav
 mkdir -p ../final
-ffmpeg -v error -y -i tmp/final_v.mp4 -i tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../final/ep17_v4.mp4
-ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ../final/ep17_v4.mp4
+ffmpeg -v error -y -i tmp/final_v.mp4 -i tmp/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ../final/ep17_v5.mp4
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 ../final/ep17_v5.mp4

@@ -39,7 +39,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP14 「준비 시간 차이」 (최종 v7, 910 크레딧 중 455 낭비): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep14_prep_v7_1797322323333_46d7f7be.mp4
 - EP15 「전화 목소리 차이」 (최종 v3, Kling 560 + PixVerse 컷 B 112): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep15_v3_1797469836218_5849d21b.mp4
 - EP16 「체크메이트」 (v1, PixVerse 252): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep16_v1_1797479821650_e37c6da7.mp4
-- EP17 「엄마 이거 먹어도 돼?」 (v4, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v4_1797647544519_bd52af96.mp4
+- EP17 「엄마 이거 먹어도 돼?」 (v5, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v5_1797648055834_b9f71c2a.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -149,3 +149,4 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - **대답 논리:** 아들이 "먹어도 돼?" 물으면 엄마는 먼저 허락("…어, 먹어")하고 그다음에 "…방은 치웠어?" — 질문에 엉뚱한 답으로 바로 넘어가지 않기
 - **화질 주의 (EP17 v3 교훈):** OpenCV `VideoWriter`(mp4v)로 중간 파일을 만들면 털이 뭉개짐 → 보정한 부분만 알파 레이어로 ffmpeg에 넘겨 원본 위에 overlay(`fix_eyes.py`), 중간 인코딩은 crf 10~14. 펀치인(확대) 컷은 lanczos + `unsharp=5:5:0.6`
 - **배지 겹침 금지 (EP17 v4 교훈):** 시간 배지(「10분 뒤」 등)와 「전화 왔어요」 배지가 같은 자리(50,90)에 겹치면 반투명이라 뒤 글자가 비쳐 보임 → 전화 배지는 아래(y=255)에 쌓기
+- **반짝임(털·구르퍼 망사 깜빡임) 줄이기 (EP17 v5):** Veo 털은 프레임마다 반짝임 → `atadenoise=0a=0.08:0b=0.16:1a=0.08:1b=0.16:s=7` (움직임 잔상 없음). `tmix`는 눈 깜빡일 때 잔상 생겨서 쓰지 않음. 샤픈은 0.3 이하로 (샤픈이 반짝임을 키움)
