@@ -1,9 +1,11 @@
 # B2: Veo turned mom's brown eyes green -> find the green iris rings and recolor them brown
-import cv2, numpy as np, sys
+import cv2, numpy as np, sys, subprocess
 src, dst = sys.argv[1], sys.argv[2]
 cap = cv2.VideoCapture(src); fps = cap.get(5)
 w, h = int(cap.get(3)), int(cap.get(4))
-out = cv2.VideoWriter(dst, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
+# pipe raw frames to x264 (cv2's mp4v writer blurred the fur)
+# only the recolored irises go out as an alpha layer; ffmpeg overlays them so every other pixel stays untouched
+ff = subprocess.Popen(['ffmpeg','-v','error','-y','-i',src,'-f','rawvideo','-pix_fmt','bgra','-s',f'{w}x{h}','-r',str(fps),'-i','-','-filter_complex','[1]format=yuva420p[e];[0][e]overlay=format=yuv420','-c:v','libx264','-crf','12','-preset','slow','-pix_fmt','yuv420p',dst], stdin=subprocess.PIPE)
 while True:
     ok, f = cap.read()
     if not ok: break
@@ -21,5 +23,5 @@ while True:
     hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.float32)
     hsv[..., 0] = 12; hsv[..., 1] = np.clip(hsv[..., 1] * 0.9, 0, 255); hsv[..., 2] *= 0.7
     brown = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32)
-    out.write((x * (1 - m) + brown * m).astype(np.uint8))
-out.release()
+    ff.stdin.write(np.dstack([brown, m * 255]).astype(np.uint8).tobytes())
+ff.stdin.close(); ff.wait()
