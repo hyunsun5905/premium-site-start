@@ -7,3 +7,5 @@
 *.mp3
 *.wav
 *.m4a
+# edit scratch (caption txt, intermediates)
+**/edit/tmp/
