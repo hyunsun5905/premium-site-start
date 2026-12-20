@@ -1,5 +1,5 @@
 #!/bin/bash
-# EP18 v4 (만찬가 1.7x longer, 연애의 조건 normal speed longer; reused B/C as punch-ins); was final edit: Veo clips (A1 padlock patched) + real singing/whistle audio + badges/captions
+# EP18 v4b: no speed badges; v4 (만찬가 1.7x longer, 연애의 조건 normal speed longer; reused B/C as punch-ins); was final edit: Veo clips (A1 padlock patched) + real singing/whistle audio + badges/captions
 set -e
 FONT=../../edit/fonts/Pretendard-ExtraBold.otf; C=../clips
 ATA="atadenoise=0a=0.08:0b=0.16:1a=0.08:1b=0.16:s=7"  # calms Veo fur shimmer without ghosting
@@ -16,7 +16,7 @@ cut g7 A2.mp4 0 4.0         # they freeze at A2 2.5s = timeline 16.7s
 L=""; for i in 1 2 3 4 5 6 7; do L+=" -i tmp/g$i.mp4"; done
 ffmpeg -v error -y $L -filter_complex "concat=n=7:v=1[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p tmp/base.mp4
 # g1 0 | g2 3.0 | g3 5.2 | g4 8.0 | g5 11.6 | g6 12.8 | g7 14.2
-BAD=( "t_night|0|3.0|90" "song1|0|3.0|255" "x17|3.5|8.0|90" "slow|8.0|10.6|90" "song2|11.6|14.2|90" )
+BAD=( "t_night|0|3.0|90" "song1|0|3.0|255" "song2|11.6|14.2|90" )
 CAPS=( "너희… 공부하는 거 맞지?|14.7|16.8" "(.......)|17.0|18.2" )
 IN="-i tmp/base.mp4"; FC="[0:v]null[v0]"; k=0
 for b in "${BAD[@]}"; do IFS='|' read n s e y <<<"$b"; k=$((k+1)); IN+=" -i overlays/$n.png"
