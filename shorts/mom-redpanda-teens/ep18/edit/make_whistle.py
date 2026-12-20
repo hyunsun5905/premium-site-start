@@ -37,8 +37,9 @@ ph = 2 * np.pi * np.cumsum(fr) / sr
 tone = np.sin(ph) + 0.08 * np.sin(2 * ph)
 noise = np.random.randn(len(t))
 from scipy.signal import butter, lfilter
-b, a = butter(2, [900 / (sr / 2), 4000 / (sr / 2)], 'band')
-breath = lfilter(b, a, noise) * 0.10
+BREATH = float(sys.argv[5]) if len(sys.argv) > 5 else 0.02   # breath hiss level (0.10 sounded too windy)
+b, a = butter(2, [1000 / (sr / 2), 2500 / (sr / 2)], "band")
+breath = lfilter(b, a, noise) * BREATH
 e = np.interp(t, np.arange(len(env)) * hop / sr, env)
 out = (tone + breath) * e * 0.35
 sf.write(dst, out.astype(np.float32), sr)
