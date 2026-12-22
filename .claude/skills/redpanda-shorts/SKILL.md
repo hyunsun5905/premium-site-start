@@ -40,7 +40,7 @@ description: 레서판다 엄마 + 수달 아들 + 고양이 딸 가족의 사�
 - EP15 「전화 목소리 차이」 (최종 v3, Kling 560 + PixVerse 컷 B 112): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep15_v3_1797469836218_5849d21b.mp4
 - EP16 「체크메이트」 (v1, PixVerse 252): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep16_v1_1797479821650_e37c6da7.mp4
 - EP17 「엄마 이거 먹어도 돼?」 (v6, Veo 3.1 lite 640): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep17_v6_1797648657198_a58f9747.mp4
-- EP18 「쿵짝 남매」 (v1, Veo 3.1 lite 360, 실제 딸 노래 + 합성 휘파람): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep18_v1_1797755628850_e8b1351f.mp4
+- EP18 「쿵짝 남매」 (v5, Veo 3.1 lite 360, 실제 딸 노래 + 아들 휘파람 녹음, 만찬가 → 연애의 조건): https://cdn.openart.ai/openart-uploads/production/2026-12/create-video/ioEezl6fVbztsP5TPZqF/ep18_v5_1797919094388_1c78cd3b.mp4
 
 ## 포맷 공식 (레퍼런스: 곰 사장 고깃집 릴스)
 - 실사풍 동물 가족 + 실제 한국 배경, 아이폰 핸드헬드 느낌
@@ -161,3 +161,6 @@ EP2는 영상을 먼저 만들고 대사를 끼워 넣어서 입 모양·동작�
 - **노래 수는 비용과 무관:** 딸·아들 클립은 곡마다 재사용. 곡을 빼면 길이가 줄어 클립을 짧게(4초) 할 수 있어 비용이 준다 (3곡 440 → 2곡 360)
 - **프롬프트에 "Camera locked off" 쓰지 말 것:** EP18 A1 복도 바닥에 자물쇠 아이콘이 생김(0~2.2초) → 정지 카메라라 깨끗한 프레임의 바닥 조각을 흐린 가장자리로 덮어 제거(`A1_fix`). 다음부터는 "static camera, no camera movement"로
 - **Veo가 후반에 카메라를 쳐다봄:** B(딸) 2.2초 뒤, C(아들) 1초 뒤 정면을 봄 → 앞부분만 잘라 쓰고, 같은 클립의 다른 구간을 두 번째 곡에 재사용
+- **배속은 1.7배까지 (EP18 v4 교훈):** 2배속은 무슨 노래인지 못 알아봄 → 1.7배, 빠른 구간은 4초 이상. 두 번째 곡은 배속 없이 한 소절(5초) 통째로. 배속 뱃지(「×2」 「점점 느리게」)는 빼달라고 함 — 곡 이름 뱃지만
+- **합성 휘파람은 어색하다고 함:** 실제 녹음을 받기. 딸 노래 녹음에 아들 휘파람이 같이 들어 있으면(1~2kHz 고른 음) 그대로 쓰고 합성은 끔. 녹음 중 다른 목소리(아들 말소리, 저음 115~175Hz)가 섞인 구간은 피해서 자르기
+- **영상이 모자랄 때:** 같은 클립을 다른 곡에 재사용할 땐 얼굴 쪽으로 확대(`crop=576:1024:72:40`)해서 다른 앵글처럼
